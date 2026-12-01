@@ -1,10 +1,30 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
+    "baseUrl": "src",
     "paths": {
-      "@/*": ["./src/*"],
-      "@components/*": ["./src/common/components/*"],
-      "@contexts/*": ["./src/common/contexts/*"]
-    }
-  }
+      "@/*": ["./*"],
+      "@components/*": ["./common/components/*"],
+      "@contexts/*": ["./common/contexts/*"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "strict": false
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
+
+
+// {
+//   "compilerOptions": {
+//     "baseUrl": ".",
+//     "paths": {
+//       "@/*": ["./src/*"],
+//       "@components/*": ["./src/common/components/*"],
+//       "@contexts/*": ["./src/common/contexts/*"]
+//     }
+//   }
+// }

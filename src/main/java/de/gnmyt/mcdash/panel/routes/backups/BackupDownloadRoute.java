@@ -1,11 +1,14 @@
 package de.gnmyt.mcdash.panel.routes.backups;
 
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+
 import de.gnmyt.mcdash.MinecraftDashboard;
 import de.gnmyt.mcdash.api.controller.BackupController;
 import de.gnmyt.mcdash.api.handler.DefaultHandler;
 import de.gnmyt.mcdash.api.http.Request;
 import de.gnmyt.mcdash.api.http.ResponseController;
-import org.apache.commons.io.FileUtils;
 
 public class BackupDownloadRoute extends DefaultHandler {
 
@@ -23,7 +26,7 @@ public class BackupDownloadRoute extends DefaultHandler {
      * @throws Exception An exception that can occur while executing the code
      */
     @Override
-    public void get(Request request, ResponseController response) throws Exception {
+    public void get(Request request, ResponseController response) throws IOException {
         if (!isStringInQuery(request, response, "backup_id")) return;
 
         String backupId = getStringFromQuery(request, "backup_id");
@@ -34,7 +37,6 @@ public class BackupDownloadRoute extends DefaultHandler {
         }
 
         response.header("Content-Disposition", "attachment; filename=Backup.zip");
-
         response.bytes(FileUtils.readFileToByteArray(controller.getBackup(backupId)));
     }
 }
